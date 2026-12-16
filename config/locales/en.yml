@@ -1,0 +1,14 @@
+en:
+  label_company_logo: Logo
+  label_company_logo_uploading: Uploading…
+  label_company_logo_show_title: Show the name next to the logo
+  button_company_logo_remove: Use the WrenchInu logo
+  text_company_logo: >-
+    Shown at the top of every page, sign-in included. A PNG with a transparent background looks best; it's
+    shown about 40 pixels tall. Uploading saves it straight away. Until one is uploaded, the WrenchInu logo is shown.
+  text_company_logo_confirm_remove: Remove your logo and show the WrenchInu logo instead?
+  text_company_logo_show_title: The site name, or the project on a project's pages. Turn it off if your logo already has your name in it.
+  error_company_logo_not_image: That file isn't a picture Redmine can read. Upload a PNG, JPEG, WebP or GIF.
+  error_company_logo_too_big: The picture is too big. Upload one under 10 MB.
+  error_company_logo_no_convert: ImageMagick isn't installed on the server, so the logo can't be prepared.
+  error_company_logo_upload_failed: "The upload didn't work (%{reason})."

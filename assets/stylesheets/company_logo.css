@@ -1,0 +1,59 @@
+/* The logo in front of the header's title. Redmine stacks the title's parts (parent projects over the project), so
+   that stack moves into .company-logo-title and the logo sits beside it. */
+#header h1:has(> .company-logo) {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.6rem;
+}
+#header h1 > .company-logo {
+  display: flex;
+  align-items: center;
+  flex: none;
+  line-height: 0;
+}
+#header h1 > .company-logo img {
+  display: block;
+  block-size: 2.5rem;
+  inline-size: auto;
+  max-inline-size: 15rem;
+  object-fit: contain;
+}
+#header h1 > .company-logo-title {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-inline-size: 0;
+  overflow: hidden;
+}
+
+/* The plugin's settings */
+.company-logo-setting .company-logo-preview {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  background: var(--color-header-background, #628db6);
+  vertical-align: middle;
+}
+.company-logo-setting .company-logo-preview img {
+  display: block;
+  block-size: 2.5rem;
+  inline-size: auto;
+  max-inline-size: 15rem;
+  object-fit: contain;
+}
+.company-logo-setting .company-logo-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-inline-start: 0.75rem;
+  vertical-align: middle;
+}
+.company-logo-setting:not(.company-logo-custom) .company-logo-remove {
+  display: none;
+}
+.company-logo-setting .company-logo-status:not(:empty) {
+  display: block;
+  margin-block-start: 0.5rem;
+}

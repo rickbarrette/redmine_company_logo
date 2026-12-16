@@ -1,0 +1,27 @@
+<% custom = RedmineCompanyLogo::Logo.custom? %>
+<% content_for :header_tags do %>
+  <%= javascript_include_tag 'company_logo_settings', plugin: :redmine_company_logo %>
+<% end %>
+<%= tag.div class: ['company-logo-setting', ('company-logo-custom' if custom)],
+            data: { upload_url: company_logo_upload_path,
+                    labels: { uploading: l(:label_company_logo_uploading),
+                              confirm_remove: l(:text_company_logo_confirm_remove),
+                              failed: l(:error_company_logo_upload_failed, reason: '%{reason}') }.to_json } do %>
+  <p>
+    <label><%= l(:label_company_logo) %></label>
+    <span class="company-logo-preview"><img alt="" src="<%= RedmineCompanyLogo::Logo.url(self) %>"></span>
+    <span class="company-logo-actions">
+      <input type="file" class="company-logo-file" accept="image/png,image/jpeg,image/webp,image/gif">
+      <button type="button" class="company-logo-remove"><%= l(:button_company_logo_remove) %></button>
+    </span>
+    <span class="company-logo-status" role="status" aria-live="polite"></span>
+    <%= hidden_field_tag 'settings[logo_version]', RedmineCompanyLogo::Logo.version, class: 'company-logo-version', id: nil %>
+    <em class="info"><%= l(:text_company_logo) %></em>
+  </p>
+<% end %>
+<p>
+  <label for="settings_show_title"><%= l(:label_company_logo_show_title) %></label>
+  <%= hidden_field_tag 'settings[show_title]', '0', id: nil %>
+  <%= check_box_tag 'settings[show_title]', '1', RedmineCompanyLogo.show_title?, id: 'settings_show_title' %>
+  <em class="info"><%= l(:text_company_logo_show_title) %></em>
+</p>
